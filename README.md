@@ -1,1 +1,3 @@
-# hidden_relay_nip_rpc
+# Note
+
+Nip for hidden relays over rendez-vous points on nostr based on rpc messages.
