@@ -12,14 +12,14 @@ There are two core event kinds:
 
 ### Request and response event
 
-Both the request and response events SHOULD contain one p tag, containing the public key of the other party the request or response is sent to. 
-The response event SHOULD contain an e tag with the id of the request event it is responding to. 
+Both the request and response events MUST contain one p tag, containing the public key of the other party the request or response is sent to. 
+The response event MUST contain an e tag with the id of the request event it is responding to. 
 
 Example request:
 
 ```js
 {
-    "kind" 14194,
+    "kind": 24194,
     "tags": [
         ["encryption", "nip44_v2"],
         ["p", "03..." ] // public key of the requestee
@@ -38,10 +38,10 @@ Example response:
 
 ```js
 {
-    "kind" 14195,
+    "kind": 24195,
     "tags": [
-        ["p", "03..." ] // public key of the requestor
-        ["e", "1234..."] // id of the request event this is responding to
+        ["p", "..." ] // public key of the requestor
+        ["e", "..."] // id of the request event this is responding to
         // ...
     ],
     "content": nip44_encrypt({ // Encrypted using the scheme requested by the requestor.
