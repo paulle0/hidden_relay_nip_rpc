@@ -22,7 +22,7 @@ Example request:
     "kind": 24194,
     "tags": [
         ["encryption", "nip44_v2"],
-        ["p", "03..." ] // public key of the requestee
+        ["p", "..." ] // public key of the requestee
         // ...
     ],
     "content": nip44_encrypt({ // Encryption type corresponds to the `encryption` tag.
@@ -76,23 +76,26 @@ Request:
 {
     "method": "request_events",
     "params": {
-        "filter": <filter such as defined in NIP01>,
+        "filters": [<filter such as defined in NIP01>, <filter>, ...] // filters such as defined in NIP01
     }
 }
 ```
 
 Response:
+(If the response is too big for the rendez-vous relay. The events array should be split and transferred over multiple response events, with data-fields for seq and total.)
 ```yaml
 {
     "result_type": "request_events",
     "result": {
+        "seq": 0,  // starts at 0, +1 per addition part of response
+        "total": <number of last seq>
         "events": [<event JSON>, <event JSON>, ...] // array of events that match the request filter
     }
 }
 ```
 
 Errors:
-- `ERROR`: For all errors. 
+- `ERROR`: For all errors.
 
 ### `publish_event`
 
@@ -113,7 +116,7 @@ Response:
 {
     "result_type": "publish_event",
     "result": {
-        "Ack": "OK"
+        "response": "OK"
     }
 }
 ```
