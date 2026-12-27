@@ -1,4 +1,4 @@
-# hidden relay nip rpc
+# Hidden relay nip rpc
 
 This NIP defines a way to communicate with a hidden relay over nostr relays in a rpc style format. 
 
@@ -67,17 +67,16 @@ The concrete values for the "method", "params", "result_type", "error", "result"
 
 ## Commands
 
-### `request_event`
+### `request_events`
 
-Description: Requests updating of a profile.
+Description: Request events from the hidden relay.
 
 Request:
 ```yaml
 {
-    "method": "update_profile",
+    "method": "request_events",
     "params": {
-        "npub": "<hex of npub>",
-        "event": "<Stringified Kind-0 event" // 
+        "filter": <filter such as defined in NIP01>,
     }
 }
 ```
@@ -85,9 +84,36 @@ Request:
 Response:
 ```yaml
 {
-    "result_type": "update_profile",
+    "result_type": "request_events",
     "result": {
-        "ACK": "OK"
+        "events": [<event JSON>, <event JSON>, ...] // array of events that match the request filter
+    }
+}
+```
+
+Errors:
+- `ERROR`: For all errors. 
+
+### `publish_event`
+
+Description: Publish event on hidden relay.
+
+Request:
+```yaml
+{
+    "method": "publish_event",
+    "params": {
+        "event": <event JSON>
+    }
+}
+```
+
+Response:
+```yaml
+{
+    "result_type": "publish_event",
+    "result": {
+        "Ack": "OK"
     }
 }
 ```
@@ -96,9 +122,9 @@ Errors:
 - `ERROR`: For all errors.
 
 
-## NRPC Bech32m
+## NRV Bech32m
 
-For display and adressing there should be a bech32m string-format for a NRPC (nostr rpc) pubkey-relay-combination (nrpc-node). 
-The bech32m string should start with the format 'nrpc1...'. 
-TLV 0 is the 32 bytes of the pubkey key of the nrpc-node. TLV 1 are the rende-vous(rv)-relays for the nrpc-node.
-Nrpc-nodes can be referenced in events requiring an r with a tag format of ["r", "nrpc1..."].
+For display and adressing there should be a bech32m string-format for a hidden relay. 
+The bech32m string should start with the format 'nrv1...'. 
+TLV 0 is the 32 bytes of the pubkey key of the hidden relay. TLV 1 are the rende-vous(rv)-relay(s) the hidden relay listens and publishes on.
+Hidden relays can be referenced in events requiring an r with a tag format of ["r", "nrv1..."].
