@@ -62,6 +62,8 @@ The `result_type` field MUST contain the name of the method that this event is r
 The `error` field MUST contain a `message` field with a human readable error message and a `code` field with the error code if the command was not successful.
 If the command was successful, the `error` field must be null.
 
+Clients and hidden relays MUST ignore unknown fields, and clients MUST treat unknown error codes as `ERROR`.
+
 The concrete values for the "method", "params", "result_type", "error", "result" - fields are defined below under commands.
 
 ### Validation and processing
@@ -92,7 +94,7 @@ Request:
 ```
 
 Response:
-(If the response is too big for the rendezvous relay. The events array must be split and transferred over multiple response events, with data-fields for seq and total. Single Events in the "events"-array must not be cut in half.)
+(If the response is too big for the rendezvous relay, the events array MUST be split across multiple response events using seq and total. Individual events MUST NOT be split.)
 ```yaml
 {
     "result_type": "request_events",
@@ -148,4 +150,4 @@ A hidden relay can be displayed and shared as a bech32 string with the prefix
 - `1`: the URL of a rendezvous relay the hidden relay listens on, encoded as
   ASCII. MUST appear at least once and MAY be repeated.
   
-Hidden relays can be referenced in events requiring an r with a tag format of ["r", "nrv1..."].
+Where an event references a relay in an `r` tag, a hidden relay can be referenced by its `nrv` string instead of a URL: `["r", "nrv1..."]`.
