@@ -88,7 +88,7 @@ Response:
     "result_type": "request_events",
     "result": {
         "seq": 0,  // starts at 0, +1 per addition part of response
-        "total": <number of last seq>
+        "total": <the count of all seq-parts>,
         "events": [<event JSON>, <event JSON>, ...] // array of events that match the request filter
     }
 }
