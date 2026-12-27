@@ -40,7 +40,7 @@ Example response:
 {
     "kind": 24195,
     "tags": [
-        ["p", "..." ] // public key of the requestor
+        ["p", "..." ], // public key of the requestor
         ["e", "..."] // id of the request event this is responding to
         // ...
     ],
@@ -64,6 +64,16 @@ If the command was successful, the `error` field must be null.
 
 The concrete values for the "method", "params", "result_type", "error", "result" - fields are defined below under commands.
 
+### Validation and processing
+
+Clients MUST ignore a response unless its signature is valid, its `pubkey` is the hidden relay's public key, and its `e` tag references one of the client's own pending requests. Clients MUST also verify the id and signature of every event contained in a response. 
+
+The hidden relay MUST verify the signature of each request, and SHOULD ignore requests whose `created_at` differs from its current time by more than 120 seconds. A request received through several rendezvous relays MUST be processed only once, identified by its event id.
+
+As requests and responses are ephemeral, either can be lost. Clients SHOULD use a timeout and MAY then send a new request.
+
+This NIP does not provide live subscriptions.
+
 
 ## Commands
 
@@ -82,7 +92,7 @@ Request:
 ```
 
 Response:
-(If the response is too big for the rendez-vous relay. The events array must be split and transferred over multiple response events, with data-fields for seq and total. Single Events in the "events"-array must not be cut in half.)
+(If the response is too big for the rendezvous relay. The events array must be split and transferred over multiple response events, with data-fields for seq and total. Single Events in the "events"-array must not be cut in half.)
 ```yaml
 {
     "result_type": "request_events",
@@ -114,7 +124,7 @@ Request:
 Response:
 ```yaml
 {
-    "result_type": "publish_event",
+    "result_type": "publish_events",
     "result": {
         "results": [
             { "id": "<event id>", "accepted": <true or false>, "message": "<message code>" },
@@ -129,9 +139,13 @@ Errors:
 - `ERROR`: For all errors. Plus human readable error message for the error case.
 
 
-## NRV Bech32m
+## NRV Bech32
 
-For display and adressing there should be a bech32m string-format for a hidden relay. 
-The bech32m string should start with the format 'nrv1...'. 
-TLV 0 is the 32 bytes of the pubkey key of the hidden relay. TLV 1 are the rende-vous(rv)-relay(s) the hidden relay listens and publishes on.
+A hidden relay can be displayed and shared as a bech32 string with the prefix
+`nrv`, encoded with TLV as defined in NIP-19:
+
+- `0`: the 32-byte public key of the hidden relay. MUST appear exactly once.
+- `1`: the URL of a rendezvous relay the hidden relay listens on, encoded as
+  ASCII. MUST appear at least once and MAY be repeated.
+  
 Hidden relays can be referenced in events requiring an r with a tag format of ["r", "nrv1..."].
