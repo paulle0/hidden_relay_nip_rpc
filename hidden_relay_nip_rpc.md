@@ -47,11 +47,11 @@ Example response:
     ],
     "content": nip44_encrypt({ // Encrypted using the scheme requested by the requestor.
         "result_type": "...", //indicates the structure of the result field
-        "error": { //object, non-null in case of error
+        "error": { //object, only present in case of error
             "code": "...", //string error code, see below
             "message": "human readable error message"
         },
-        "result": { // result, object. null in case of error.
+        "result": { // object, only present if successful
             "...": "..." // command-related data
         }
     })
@@ -61,7 +61,7 @@ Example response:
 
 The `result_type` field MUST contain the name of the method that this event is responding to.
 The `error` field MUST contain a `message` field with a human readable error message and a `code` field with the error code if the command was not successful.
-If the command was successful, the `error` field must be null.
+A successful response MUST contain `result` and SHOULD omit `error`. A failed response MUST contain `error` and SHOULD omit `result`. Receivers MUST treat a field that is `null` the same as a missing field.
 
 Clients and hidden relays MUST ignore unknown fields, and clients MUST treat unknown error codes as `ERROR`.
 
