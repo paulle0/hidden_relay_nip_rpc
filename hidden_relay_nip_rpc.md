@@ -82,7 +82,7 @@ Request:
 ```
 
 Response:
-(If the response is too big for the rendez-vous relay. The events array should be split and transferred over multiple response events, with data-fields for seq and total.)
+(If the response is too big for the rendez-vous relay. The events array must be split and transferred over multiple response events, with data-fields for seq and total. Single Events in the "events"-array must not be cut in half.)
 ```yaml
 {
     "result_type": "request_events",
