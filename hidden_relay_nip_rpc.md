@@ -97,16 +97,16 @@ Response:
 Errors:
 - `ERROR`: For all errors. Plus human readable error message for the error case.
 
-### `publish_event`
+### `publish_events`
 
-Description: Publish event on hidden relay.
+Description: Publish events on hidden relay.
 
 Request:
 ```yaml
 {
-    "method": "publish_event",
+    "method": "publish_events",
     "params": {
-        "event": <event JSON>
+        "events": [<event JSON>, <event JSON>, ...]
     }
 }
 ```
@@ -116,7 +116,11 @@ Response:
 {
     "result_type": "publish_event",
     "result": {
-        "response": "OK"
+        "results": [
+            { "id": "<event id>", "accepted": <true or false>, "message": "<message code>" },
+            { ... },
+            ...
+        ] // `results` MUST contain exactly one entry per submitted event, in the same order. `accepted` and `message` have the same meaning as in the NIP-01 `OK` message.
     }
 }
 ```
