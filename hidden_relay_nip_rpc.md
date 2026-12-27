@@ -14,6 +14,7 @@ There are two core event kinds:
 
 Both the request and response events MUST contain one p tag, containing the public key of the other party the request or response is sent to. 
 The response event MUST contain an e tag with the id of the request event it is responding to. 
+Requests MUST contain an `encryption` tag. This version defines only `nip44_v2`.
 
 Example request:
 
