@@ -7,8 +7,8 @@ This NIP defines a way to communicate with a hidden relay over nostr relays in a
 
 There are two core event kinds:
 
-- `Request event`: 14194
-- `Response event`: 14195
+- `Request event`: 24194
+- `Response event`: 24195
 
 ### Request and response event
 
