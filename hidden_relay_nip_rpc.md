@@ -95,7 +95,7 @@ Response:
 ```
 
 Errors:
-- `ERROR`: For all errors.
+- `ERROR`: For all errors. Plus human readable error message for the error case.
 
 ### `publish_event`
 
@@ -122,7 +122,7 @@ Response:
 ```
 
 Errors:
-- `ERROR`: For all errors.
+- `ERROR`: For all errors. Plus human readable error message for the error case.
 
 
 ## NRV Bech32m
