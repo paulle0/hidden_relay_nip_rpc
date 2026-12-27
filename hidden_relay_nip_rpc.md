@@ -1,6 +1,6 @@
-# nostr_rpc_nip
+# hidden relay nip rpc
 
-This NIP defines a way to communicate over nostr relays in a rpc style format. 
+This NIP defines a way to communicate with a hidden relay over nostr relays in a rpc style format. 
 
 
 ## Events
@@ -62,12 +62,12 @@ The `result_type` field MUST contain the name of the method that this event is r
 The `error` field MUST contain a `message` field with a human readable error message and a `code` field with the error code if the command was not successful.
 If the command was successful, the `error` field must be null.
 
-The concrete values for the "method", "params", "result_type", "error", "result" - fields are defined in other NIPs that append this NIP.
+The concrete values for the "method", "params", "result_type", "error", "result" - fields are defined below under commands.
 
 
 ## Commands
 
-### `update_profile`
+### `request_event`
 
 Description: Requests updating of a profile.
 
