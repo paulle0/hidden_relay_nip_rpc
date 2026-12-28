@@ -141,6 +141,70 @@ Response:
 Errors:
 - `ERROR`: For all errors. Plus human readable error message for the error case.
 
+### `request_file`
+
+Description: Request a file from the hidden relay.
+
+Request:
+```yaml
+{
+    "method": "request_file",
+    "params": {
+        "sha256": "<hash of the file>",
+        "type": "<MIME-type"
+    }
+}
+```
+
+Response:
+(If the response is too big for the rendezvous relay, the file-data MUST be split across multiple response events using seq and total.)
+```yaml
+{
+    "result_type": "request_file",
+    "result": {
+        "seq": 0,  // starts at 0, +1 per addition part of response
+        "total": <the count of all seq-parts>,
+        "file": "<base64 encoded file-data (seq x)>"  // file data that matches the sha256-hash
+    }
+}
+```
+
+Errors:
+- `ERROR`: For all errors. Plus human readable error message for the error case.
+
+### `publish_file`
+
+Description: Publish file on hidden relay.
+
+Request:
+(If the request is too big for the rendezvous relay, the file-data MUST be split across multiple request events using seq and total. The following request events (with seq>0), MUST reference the first request event (seq=0) with an "e"-tag pointing to the first request event.)
+```yaml
+{
+    "method": "publish_file",
+    "params": {
+        "seq": 0,  // starts at 0, +1 per addition part of response
+        "total": <the count of all seq-parts>,
+        "sha256": "<hash of the file>",
+        "type": "<MIME-type",
+        "file": "<base64 encoded file-data (seq x)>"
+    }
+}
+```
+
+Response:
+```yaml
+{
+    "result_type": "publish_file",
+    "result": {
+        "sha256": "<hash of the file>"
+        "accepted": <true or false>, // ccepted: true means accepted, false means denied 
+        "message": "<message code>" // message: corresponding message-code
+}
+```
+
+Errors:
+- `ERROR`: For all errors. Plus human readable error message for the error case.
+
 
 ## NRV Bech32
 
